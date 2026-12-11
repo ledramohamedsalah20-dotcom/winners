@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winners Network | Espaces professionnels</title>
+
+<style>
+:root {
+    --navy: #101b55;
+    --blue: #26378f;
+    --gold: #d9b56d;
+    --light: #f5f7fb;
+    --text: #172033;
+    --muted: #667085;
+    --border: #e5e7eb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background: white;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, a {
+    cursor: pointer;
+}
+
+a { text-decoration: none; }
+
+.btn {
+    display: inline-block;
+    padding: 13px 20px;
+    border-radius: 9px;
+    border: none;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.btn-primary {
+    background: var(--navy);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--blue);
+    transform: translateY(-2px);
+}
+
+.btn-light {
+    background: white;
+    color: var(--navy);
+}
+
+/* NAVIGATION */
+
+header {
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 15px #0000000a;
+}
+
+nav {
+    height: 78px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 5px;
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #344054;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+        linear-gradient(100deg, #09143eeb, #101b5580),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2000&q=85")
+        center/cover;
+}
+
+.hero-content {
+    max-width: 680px;
+    padding: 80px 0;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.08;
+    margin: 22px 0;
+}
+
+.hero p {
+    color: #e3e8f6;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 570px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #d5d9e8;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 80px 0;
+}
+
+.section-light {
+    background: var(--light);
+}
+
+.section-label {
+    color: var(--blue);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.section-title {
+    font-size: clamp(29px, 4vw, 42px);
+    margin: 12px 0;
+    color: #101828;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+/* ROOMS */
+
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.room-card {
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    transition: .25s;
+}
+
+.room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #00000012;
+}
+
+.room-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.room-content {
+    padding: 22px;
+}
+
+.room-content h3 {
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.room-content p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    min-height: 68px;
+}
+
+.room-info {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 17px 0;
+}
+
+.room-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.price small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* ADVANTAGES */
+
+.advantages {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.advantage {
+    padding: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.advantage .icon {
+    font-size: 30px;
+    color: var(--blue);
+}
+
+.advantage h3 {
+    margin: 15px 0 8px;
+}
+
+.advantage p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* BOOKING */
+
+.booking-layout {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+    margin-top: 35px;
+    align-items: start;
+}
+
+.panel {
+    padding: 27px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: white;
+}
+
+.panel h3 {
+    margin-bottom: 22px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d5dae5;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--blue);
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.room-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.room-choice {
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+}
+
+.room-choice.active {
+    border: 2px solid var(--blue);
+    background: #f2f4ff;
+    padding: 12px;
+}
+
+.room-choice strong {
+    display: block;
+    font-size: 13px;
+}
+
+.room-choice small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* SUMMARY */
+
+.summary {
+    background: var(--navy);
+    color: white;
+    border-radius: 15px;
+    padding: 27px;
+    position: sticky;
+    top: 100px;
+}
+
+.summary h3 {
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+    border-bottom: 1px solid #ffffff25;
+    font-size: 13px;
+}
+
+.summary-row span {
+    color: #d3d9ec;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 24px 0;
+}
+
+.summary-total strong {
+    font-size: 25px;
+}
+
+.summary button {
+    width: 100%;
+}
+
+.summary-note {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #c9d2ed;
+    line-height: 1.6;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.step {
+    border-top: 2px solid #dce1ed;
+    padding-top: 18px;
+}
+
+.step strong {
+    color: var(--blue);
+    font-size: 12px;
+}
+
+.step h3 {
+    margin: 12px 0 7px;
+}
+
+.step p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* CTA */
+
+.cta {
+    background: linear-gradient(120deg, var(--navy), var(--blue));
+    color: white;
+    border-radius: 17px;
+    padding: 45px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.cta h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.cta p {
+    color: #d5dcf0;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b123c;
+    color: white;
+    padding: 45px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+footer h3 {
+    margin-bottom: 15px;
+}
+
+footer p, footer a {
+    font-size: 13px;
+    line-height: 2;
+    color: #cbd2e6;
+}
+
+.copyright {
+    border-top: 1px solid #ffffff20;
+    margin-top: 30px;
+    padding-top: 20px;
+    font-size: 12px;
+    color: #aab4d0;
+}
+
+/* MODAL */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: #0009;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 200;
+}
+
+.modal-overlay.show {
+    display: flex;
+}
+
+.modal {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal h2 {
+    margin-bottom: 12px;
+}
+
+.modal p {
+    color: var(--muted);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.modal button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.notice {
+    padding: 14px;
+    background: #f0fdf4;
+    color: #166534;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 18px 0;
+}
+
+/* ADMIN */
+
+#admin {
+    display: none;
+    min-height: 80vh;
+    background: var(--light);
+}
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat {
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat strong {
+    display: block;
+    color: var(--navy);
+    font-size: 26px;
+    margin-top: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+th {
+    background: #f8f9fc;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .rooms-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .summary {
+        position: static;
+    }
+
+    .advantages {
+        grid-template-columns: 1fr;
+    }
+
+    .steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
+
+@media(max-width:560px) {
+    .rooms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .room-choices {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .cta {
+        display: block;
+        padding: 28px;
+    }
+
+    .cta button {
+        margin-top: 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <nav class="container">
+
+        <a href="#" class="logo">
+            WINNERS
+            <span>NETWORK</span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#espaces">Nos espaces</a>
+            <a href="#avantages">Nos avantages</a>
+            <a href="#reservation">Réservation</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <button class="btn btn-primary"
+                onclick="showAdmin()">
+            Espace gestion
+        </button>
+
+    </nav>
+</header>
+
+<!-- SITE CLIENT -->
+
+<main id="site">
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Votre espace. Votre concentration. Vos réussites.
+            </div>
+
+            <h1>
+                Le bon endroit pour faire avancer vos idées.
+            </h1>
+
+            <p>
+                Une réunion importante, un appel confidentiel
+                ou quelques heures de travail au calme ?
+                Réservez un espace professionnel adapté à votre besoin.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#espaces" class="btn btn-primary">
+                    Découvrir nos espaces →
+                </a>
+
+                <a href="#reservation" class="btn btn-light">
+                    Réserver maintenant
+                </a>
+            </div>
+
+            <div class="hero-note">
+                Prototype de démonstration · Tarifs fictifs
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ESPACES -->
+
+<section id="espaces">
+    <div class="container">
+
+        <div class="section-label">Nos espaces</div>
+
+        <h2 class="section-title">
+            Un espace adapté à chaque moment.
+        </h2>
+
+        <p class="section-description">
+            Choisissez l'environnement qui correspond à votre activité.
+            Chaque salle est pensée pour vous permettre de travailler
+            dans les meilleures conditions.
+        </p>
+
+        <div class="rooms-grid">
+
+            <article class="room-card">
+
+                <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80"
+                     alt="Focus Room">
+
+                <div class="room-content">
+
+                    <h3>Focus Room</h3>
+
+                    <p>
+                        Un espace privé pour travailler, passer vos appels
+                        ou participer à une visioconférence.
+                    </p>
+
+                    <div class="room-info">
+                        <span>👤 1 à 2 personnes</span>
+                        <span>📶 Wi-Fi</span>
+                        <span>🔇 Calme</span>
+                    </div>
+
+                    <div class="room-footer">
+
+                        <div class="price">
+                            1 000 DA
+                            <small>/ heure</small>
+                        </div>
+
+                        <button class="btn btn-primary"
+                                onclick="chooseRoom('focus')">
+                            Réserver
+                        </button>
+
+                    </div>
+                </div>
+            </article>
+
+            <article class="room-card">
+
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80"
+                     alt="Meeting Room">
+
+                <div class="room-content">
+
+                    <h3>Meeting Room</h3>
+
+                    <p>
+                        Une salle confortable pour vos rendez-vous,
+                        réunions d'équipe et échanges professionnels.
+                    </p>
+
+                    <div class="room-info">
+                        <span>👥 Jusqu'à 6 personnes</span>
+                        <span>📺 Écran</span>
+                        <span>📶 Wi-Fi</span>
+                    </div>
+
+                    <div class="room-footer">
+
+                        <div class="price">
+                            2 500 DA
+                            <small>/ heure</small>
+                        </div>
+
+                        <button class="btn btn-primary"
+                                onclick="chooseRoom('meeting')">
+                            Réserver
+                        </button>
+
+                    </div>
+                </div>
+            </article>
+
+            <article class="room-card">
+
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
+                     alt="Conference Room">
+
+                <div class="room-content">
+
+                    <h3>Conference Room</h3>
+
+                    <p>
+                        Un espace spacieux pour vos ateliers,
+                        présentations et réunions avec plusieurs participants.
+                    </p>
+
+                    <div class="room-info">
+                        <span>👥 Jusqu'à 12 personnes</span>
+                        <span>📺 Écran</span>
+                        <span>📝 Tableau</span>
+                    </div>
+
+                    <div class="room-footer">
+
+                        <div class="price">
+                            4 000 DA
+                            <small>/ heure</small>
+                        </div>
+
+                        <button class="btn btn-primary"
+                                onclick="chooseRoom('conference')">
+                            Réserver
+                        </button>
+
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- AVANTAGES -->
+
+<section class="section-light" id="avantages">
+    <div class="container">
+
+        <div class="section-label">L'expérience Winners</div>
+
+        <h2 class="section-title">
+            Tout ce qu'il vous faut pour rester efficace.
+        </h2>
+
+        <p class="section-description">
+            Un environnement professionnel, sans les contraintes
+            d'un bureau permanent.
+        </p>
+
+        <div class="advantages">
+
+            <div class="advantage">
+                <div class="icon">◈</div>
+                <h3>Confidentialité</h3>
+                <p>
+                    Profitez d'un espace privatif pour vos conversations,
+                    entretiens et appels importants.
+                </p>
+            </div>
+
+            <div class="advantage">
+                <div class="icon">⌁</div>
+                <h3>Flexibilité</h3>
+                <p>
+                    Réservez uniquement le temps dont vous avez besoin,
+                    selon les créneaux disponibles.
+                </p>
+            </div>
+
+            <div class="advantage">
+                <div class="icon">✧</div>
+                <h3>Cadre professionnel</h3>
+                <p>
+                    Accueillez vos clients ou concentrez-vous
+                    dans un lieu pensé pour le travail.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- RESERVATION -->
+
+<section id="reservation">
+    <div class="container">
+
+        <div class="section-label">Réservation en ligne</div>
+
+        <h2 class="section-title">
+            Réservez votre espace en quelques étapes.
+        </h2>
+
+        <p class="section-description">
+            Sélectionnez une salle, votre date et votre durée.
+            Le prix est calculé automatiquement.
+        </p>
+
+        <div class="booking-layout">
+
+            <!-- FORMULAIRE -->
+
+            <div class="panel">
+
+                <h3>1. Configurez votre réservation</h3>
+
+                <div class="field">
+                    <label>Choisissez votre espace</label>
+
+                    <div class="room-choices">
+
+                        <button class="room-choice active"
+                                id="choice-focus"
+                                onclick="setRoom('focus')">
+                            <strong>Focus Room</strong>
+                            <small>1–2 personnes · 1 000 DA/h</small>
+                        </button>
+
+                        <button class="room-choice"
+                                id="choice-meeting"
+                                onclick="setRoom('meeting')">
+                            <strong>Meeting Room</strong>
+                            <small>6 personnes · 2 500 DA/h</small>
+                        </button>
+
+                        <button class="room-choice"
+                                id="choice-conference"
+                                onclick="setRoom('conference')">
+                            <strong>Conference Room</strong>
+                            <small>12 personnes · 4 000 DA/h</small>
+                        </button>
+
+                    </div>
+                </div>
+
+                <div class="two-columns">
+
+                    <div class="field">
+                        <label for="date">Date souhaitée</label>
+                        <input type="date" id="date">
+                    </div>
+
+                    <div class="field">
+                        <label for="time">Heure de début</label>
+                        <select id="time"></select>
+                    </div>
+
+                </div>
+
+                <div class="two-columns">
+
+                    <div class="field">
+                        <label for="duration">Durée</label>
+                        <select id="duration">
+                            <option value="1">1 heure</option>
+                            <option value="2">2 heures</option>
+                            <option value="3">3 heures</option>
+                            <option value="4">4 heures</option>
+                            <option value="8">Journée (8 h)</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="people">Participants</label>
+                        <select id="people">
+                            <option value="1">1 personne</option>
+                            <option value="2">2 personnes</option>
+                            <option value="3">3 personnes</option>
+                            <option value="4">4 personnes</option>
+                            <option value="5">5 personnes</option>
+                            <option value="6">6 personnes</option>
+                            <option value="8">8 personnes</option>
+                            <option value="10">10 personnes</option>
+                            <option value="12">12 personnes</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <h3>2. Vos coordonnées</h3>
+
+                <div class="two-columns">
+
+                    <div class="field">
+                        <label for="fullname">Nom complet</label>
+                        <input id="fullname"
+                               type="text"
+                               placeholder="Votre nom">
+                    </div>
+
+                    <div class="field">
+                        <label for="phone">Téléphone</label>
+                        <input id="phone"
+                               type="tel"
+                               placeholder="05 XX XX XX XX">
+                    </div>
+
+                </div>
+
+                <div class="field">
+                    <label for="email">Adresse e-mail</label>
+                    <input id="email"
+                           type="email"
+                           placeholder="vous@exemple.com">
+                </div>
+
+                <div class="field">
+                    <label for="purpose">Objet de la réservation</label>
+                    <select id="purpose">
+                        <option>Travail individuel / appel</option>
+                        <option>Réunion professionnelle</option>
+                        <option>Entretien / rendez-vous client</option>
+                        <option>Présentation / atelier</option>
+                        <option>Autre</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- RECAPITULATIF -->
+
+            <aside class="summary">
+
+                <h3>Récapitulatif</h3>
+
+                <div class="summary-row">
+                    <span>Espace</span>
+                    <strong id="sum-room">Focus Room</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Date</span>
+                    <strong id="sum-date">À sélectionner</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Horaire</span>
+                    <strong id="sum-time">09:00 · 1 h</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Tarif horaire</span>
+                    <strong id="sum-rate">1 000 DA</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total estimé</span>
+                    <strong id="sum-total">1 000 DA</strong>
+                </div>
+
+                <button class="btn btn-light"
+                        onclick="checkout()">
+                    Continuer vers le paiement →
+                </button>
+
+                <p class="summary-note">
+                    Prototype : le paiement est simulé.
+                    Aucune somme ne sera débitée.
+                </p>
+
+            </aside>
+
+        </div>
+    </div>
+</section>
+
+<!-- ETAPES -->
+
+<section class="section-light">
+    <div class="container">
+
+        <div class="section-label">Simple et rapide</div>
+
+        <h2 class="section-title">Comment ça marche ?</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <strong>01 / CHOISIR</strong>
+                <h3>Votre espace</h3>
+                <p>Comparez les salles et sélectionnez celle qui vous convient.</p>
+            </div>
+
+            <div class="step">
+                <strong>02 / PLANIFIER</strong>
+                <h3>Votre créneau</h3>
+                <p>Choisissez la date, l'heure et la durée.</p>
+            </div>
+
+            <div class="step">
+                <strong>03 / CONFIRMER</strong>
+                <h3>Vos informations</h3>
+                <p>Renseignez vos coordonnées et vérifiez le récapitulatif.</p>
+            </div>
+
+            <div class="step">
+                <strong>04 / FINALISER</strong>
+                <h3>Votre réservation</h3>
+                <p>Simulez le paiement et obtenez une confirmation.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+
+<section id="contact">
+    <div class="container">
+
+        <div class="cta">
+
+            <div>
+                <h2>Votre prochain rendez-vous mérite le bon espace.</h2>
+                <p>Choisissez votre salle et réservez votre créneau.</p>
+            </div>
+
+            <a href="#reservation" class="btn btn-light">
+                Réserver un espace →
+            </a>
+
+        </div>
+
+    </div>
+</section>
+
+</main>
+
+<!-- ADMINISTRATION -->
+
+<section id="admin">
+    <div class="container">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap">
+
+            <div>
+                <div class="section-label">Démonstration</div>
+                <h2 class="section-title">Gestion des réservations</h2>
+                <p class="section-description">
+                    Vue simplifiée du tableau de bord administrateur.
+                </p>
+            </div>
+
+            <button class="btn btn-primary" onclick="showSite()">
+                ← Retour au site
+            </button>
+
+        </div>
+
+        <div class="admin-stats">
+
+            <div class="stat">
+                <span>Réservations enregistrées</span>
+                <strong id="stat-count">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>Montant simulé</span>
+                <strong id="stat-revenue">0 DA</strong>
+            </div>
+
+            <div class="stat">
+                <span>Statut</span>
+                <strong style="font-size:18px">Démo active</strong>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <div style="display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap">
+                <h3>Réservations récentes</h3>
+
+                <button class="btn btn-primary"
+                        onclick="clearBookings()">
+                    Effacer les données
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Espace</th>
+                            <th>Date</th>
+                            <th>Horaire</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="booking-rows">
+                        <tr>
+                            <td colspan="6">Aucune réservation.</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+
+        <p style="margin-top:15px;font-size:12px;color:var(--muted)">
+            Les données sont enregistrées localement dans ce navigateur.
+            Aucun serveur n'est connecté.
+        </p>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>WINNERS NETWORK</h3>
+                <p>
+                    Des espaces professionnels pour vos idées,
+                    vos réunions et votre concentration.
+                </p>
+            </div>
+
+            <div>
+                <h3>Navigation</h3>
+                <p><a href="#espaces">Nos espaces</a></p>
+                <p><a href="#avantages">Nos avantages</a></p>
+                <p><a href="#reservation">Réservation</a></p>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>Adresse à confirmer</p>
+                <p>Algérie</p>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Winners Network · Prototype de démonstration.
+            Tarifs et informations fictifs.
+        </div>
+
+    </div>
+</footer>
+
+<!-- MODAL PAIEMENT -->
+
+<div class="modal-overlay" id="payment-modal">
+
+    <div class="modal">
+
+        <h2>Confirmer votre réservation</h2>
+
+        <p>
+            Vérifiez les informations ci-dessous.
+            Le paiement est entièrement fictif dans cette démonstration.
+        </p>
+
+        <div id="checkout-details"></div>
+
+        <div class="notice">
+            🔒 Mode démonstration : aucun paiement réel
+            ne sera effectué et aucune donnée bancaire ne sera demandée.
+        </div>
+
+        <button class="btn btn-primary"
+                onclick="confirmBooking()">
+            Simuler le paiement et confirmer
+        </button>
+
+        <button class="btn"
+                style="background:#eee"
+                onclick="closeModal()">
+            Modifier ma réservation
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+// DONNEES DES SALLES
+
+const rooms = {
+    focus: {
+        name: "Focus Room",
+        rate: 1000,
+        max: 2
+    },
+
+    meeting: {
+        name: "Meeting Room",
+        rate: 2500,
+        max: 6
+    },
+
+    conference: {
+        name: "Conference Room",
+        rate: 4000,
+        max: 12
+    }
+};
+
+let selected = "focus";
+
+const $ = id => document.getElementById(id);
+
+
+// FORMATAGE DU PRIX
+
+function money(amount) {
+    return amount.toLocaleString("fr-FR") + " DA";
+}
+
+
+// CHOIX DE LA SALLE
+
+function setRoom(key) {
+
+    selected = key;
+
+    Object.keys(rooms).forEach(k => {
+        $("choice-" + k).classList.toggle("active", k === key);
+    });
+
+    [...$("people").options].forEach(option => {
+        option.disabled = Number(option.value) > rooms[key].max;
+    });
+
+    $("people").value = "1";
+
+    updateSummary();
+}
+
+
+// BOUTON RESERVER SUR UNE CARTE
+
+function chooseRoom(key) {
+
+    setRoom(key);
+
+    $("reservation").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+
+// GENERATION DES HORAIRES
+
+function populateTimes() {
+
+    const select = $("time");
+
+    for (let h = 8; h <= 19; h++) {
+
+        const option = document.createElement("option");
+
+        option.value = String(h).padStart(2, "0") + ":00";
+
+        option.textContent = option.value;
+
+        select.appendChild(option);
+
+    }
+
+    select.value = "09:00";
+}
+
+
+// MISE A JOUR DU RECAPITULATIF
+
+function updateSummary() {
+
+    const room = rooms[selected];
+
+    const duration = Number($("duration").value);
+
+    const date = $("date").value;
+
+    $("sum-room").textContent = room.name;
+
+    $("sum-date").textContent = date
+        ? new Date(date + "T12:00:00").toLocaleDateString("fr-FR")
+        : "À sélectionner";
+
+    $("sum-time").textContent =
+        $("time").value + " · " + duration + " h";
+
+    $("sum-rate").textContent = money(room.rate);
+
+    $("sum-total").textContent =
+        money(room.rate * duration);
+
+}
+
+
+// RECUPERATION DU FORMULAIRE
+
+function getForm() {
+
+    const room = rooms[selected];
+
+    const duration = Number($("duration").value);
+
+    return {
+
+        name: $("fullname").value.trim(),
+
+        phone: $("phone").value.trim(),
+
+        email: $("email").value.trim(),
+
+        room: room.name,
+
+        date: $("date").value,
+
+        time: $("time").value,
+
+        duration: duration,
+
+        people: Number($("people").value),
+
+        purpose: $("purpose").value,
+
+        total: room.rate * duration,
+
+        status: "Payé (simulation)"
+
+    };
+
+}
+
+
+// VERIFICATION AVANT PAIEMENT
+
+function checkout() {
+
+    const booking = getForm();
+
+    if (
+        !booking.date ||
+        !booking.name ||
+        !booking.phone ||
+        !booking.email
+    ) {
+
+        alert("Veuillez compléter toutes les informations obligatoires.");
+
+        return;
+
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(booking.email)) {
+
+        alert("Veuillez saisir une adresse e-mail valide.");
+
+        return;
+
+    }
+
+    if (booking.date < new Date().toISOString().slice(0, 10)) {
+
+        alert("Veuillez choisir une date à venir.");
+
+        return;
+
+    }
+
+    if (booking.people > rooms[selected].max) {
+
+        alert("La capacité maximale de cette salle est de " +
+            rooms[selected].max + " personnes.");
+
+        return;
+
+    }
+
+    $("checkout-details").innerHTML = `
+
+        <div class="summary-row">
+            <span>Client</span>
+            <strong>${escapeHTML(booking.name)}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Espace</span>
+            <strong>${booking.room}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Date</span>
+            <strong>${booking.date}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Horaire</span>
+            <strong>${booking.time}</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Durée</span>
+            <strong>${booking.duration} heure(s)</strong>
+        </div>
+
+        <div class="summary-row">
+            <span>Participants</span>
+            <strong>${booking.people}</strong>
+        </div>
+
+        <div class="summary-total">
+            <span>Total</span>
+            <strong>${money(booking.total)}</strong>
+        </div>
+
+    `;
+
+    $("payment-modal").classList.add("show");
+
+}
+
+
+// PROTECTION DU TEXTE INSERE DANS LE HTML
+
+function escapeHTML(text) {
+
+    return text.replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    })[char]);
+
+}
+
+
+// CONFIRMATION DU PAIEMENT SIMULE
+
+function confirmBooking() {
+
+    const booking = getForm();
+
+    const bookings = JSON.parse(
+        localStorage.getItem("wn_bookings") || "[]"
+    );
+
+    booking.id = "WN-" + Date.now();
+
+    bookings.unshift(booking);
+
+    localStorage.setItem(
+        "wn_bookings",
+        JSON.stringify(bookings)
+    );
+
+    closeModal();
+
+    alert("Votre réservation a été confirmée ! Paiement simulé avec succès.");
+
+    renderAdmin();
+
+    $("fullname").value = "";
+    $("phone").value = "";
+    $("email").value = "";
+
+}
+
+
+// FERMETURE MODAL
+
+function closeModal() {
+
+    $("payment-modal").classList.remove("show");
+
+}
+
+
+// AFFICHAGE ADMINISTRATION
+
+function showAdmin() {
+
+    $("site").style.display = "none";
+
+    $("admin").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+    renderAdmin();
+
+}
+
+
+// RETOUR AU SITE
+
+function showSite() {
+
+    $("site").style.display = "block";
+
+    $("admin").style.display = "none";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// TABLEAU DE BORD
+
+function renderAdmin() {
+
+    const bookings = JSON.parse(
+        localStorage.getItem("wn_bookings") || "[]"
+    );
+
+    $("stat-count").textContent = bookings.length;
+
+    const revenue = bookings.reduce(
+        (total, booking) => total + booking.total,
+        0
+    );
+
+    $("stat-revenue").textContent = money(revenue);
+
+    if (bookings.length === 0) {
+
+        $("booking-rows").innerHTML = `
+            <tr>
+                <td colspan="6">Aucune réservation pour le moment.</td>
+            </tr>
+        `;
+
+        return;
+
+    }
+
+    $("booking-rows").innerHTML = bookings.map(booking => `
+
+        <tr>
+
+            <td>${escapeHTML(booking.name)}</td>
+
+            <td>${booking.room}</td>
+
+            <td>${booking.date}</td>
+
+            <td>${booking.time} · ${booking.duration} h</td>
+
+            <td><strong>${money(booking.total)}</strong></td>
+
+            <td style="color:green">
+                ● ${booking.status}
+            </td>
+
+        </tr>
+
+    `).join("");
+
+}
+
+
+// SUPPRESSION DES RESERVATIONS DE DEMONSTRATION
+
+function clearBookings() {
+
+    if (confirm("Voulez-vous supprimer toutes les réservations ?")) {
+
+        localStorage.removeItem("wn_bookings");
+
+        renderAdmin();
+
+    }
+
+}
+
+
+// INITIALISATION
+
+populateTimes();
+
+const today = new Date().toISOString().slice(0, 10);
+
+$("date").min = today;
+
+$("date").value = today;
+
+["date", "time", "duration", "people"].forEach(id => {
+
+    $(id).addEventListener("change", updateSummary);
+
+});
+
+updateSummary();
+
+</script>
+
+</body>
+</html>
